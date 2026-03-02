@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>现代别墅设计方案 - Modern Villa Design</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a12;color:#e0e0e0;font-family:'Segoe UI',sans-serif;overflow:hidden}
+#header{position:absolute;top:0;left:0;right:320px;z-index:100;background:linear-gradient(180deg,rgba(10,10,18,0.95),transparent);padding:20px 40px;pointer-events:none}
+#header h1{font-size:28px;font-weight:300;letter-spacing:4px}
+#header .subtitle{font-size:12px;color:#888;letter-spacing:2px;margin-top:4px}
+#main{display:flex;height:100vh}
+#canvas-container{flex:1;position:relative}
+#sidebar{width:320px;background:rgba(15,15,25,0.95);border-left:1px solid #222;padding:20px;display:flex;flex-direction:column;overflow-y:auto;position:relative;z-index:200}
+.tab-btn{background:none;border:none;color:#666;padding:12px 16px;cursor:pointer;font-size:13px;letter-spacing:1px;text-align:left;transition:all 0.3s;pointer-events:auto;position:relative;z-index:1}
+.tab-btn:hover{color:#999}
+.tab-btn.active{color:#7aa2f7;border-left:2px solid #7aa2f7;background:rgba(122,162,247,0.1)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.info-section{margin-bottom:24px}
+.info-section h4{font-size:11px;color:#7aa2f7;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{background:rgba(255,255,255,0.03);border-radius:6px;padding:12px}
+.stat-box .label{font-size:10px;color:#666}
+.stat-box .value{font-size:16px;color:#fff;margin-top:4px}
+.floor-btn{width:100%;padding:10px;margin:4px 0;background:rgba(255,255,255,0.05);border:1px solid #333;border-radius:6px;color:#999;cursor:pointer;font-size:12px;transition:all 0.3s;pointer-events:auto;position:relative;z-index:1}
+.floor-btn:hover{background:rgba(122,162,247,0.1);border-color:#7aa2f7;color:#fff}
+.floor-btn.active{background:rgba(122,162,247,0.2);border-color:#7aa2f7;color:#7aa2f7}
+.feature-list{font-size:12px;color:#999;line-height:2}
+.feature-list li::marker{color:#7aa2f7}
+#floorplan{width:100%;aspect-ratio:1;background:rgba(255,255,255,0.02);border:1px solid #222;border-radius:8px;margin-top:12px}
+.room{position:absolute;background:rgba(122,162,247,0.15);border:1px solid rgba(122,162,247,0.3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#7aa2f7;transition:all 0.3s;cursor:pointer}
+.room:hover{background:rgba(122,162,247,0.3)}
+.room.highlighted{background:rgba(122,162,247,0.4);box-shadow:0 0 20px rgba(122,162,247,0.3)}
+#controls{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:50}
+.ctrl-btn{width:44px;height:44px;background:rgba(20,20,35,0.9);border:1px solid #333;border-radius:50%;color:#fff;cursor:pointer;font-size:16px;transition:all 0.3s}
+.ctrl-btn:hover{background:rgba(122,162,247,0.3);border-color:#7aa2f7}
+.view-toggle{position:absolute;top:20px;right:340px;z-index:50;display:flex;gap:8px;background:rgba(20,20,35,0.9);border-radius:8px;padding:4px}
+.view-btn{padding:8px 16px;background:none;border:none;color:#666;border-radius:6px;cursor:pointer;font-size:11px;letter-spacing:1px;transition:all 0.3s}
+.view-btn.active{background:rgba(122,162,247,0.2);color:#7aa2f7}
+#tooltip{position:absolute;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:8px 12px;font-size:11px;pointer-events:none;opacity:0;transition:opacity 0.2s;z-index:200}
+.legend{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-family:'Courier New',monospace}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:10px;color:#666;padding:4px;background:rgba(255,255,255,0.02);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="header">
+  <h1>MODERN VILLA</h1>
+  <div class="subtitle">三层现代别墅设计方案 | 1000㎡ 花园泳池</div>
+</div>
+
+<div id="main">
+  <div id="canvas-container"></div>
+
+  <div id="sidebar">
+    <button class="tab-btn active" data-tab="overview">项目概况</button>
+    <button class="tab-btn" data-tab="floors">楼层平面</button>
+    <button class="tab-btn" data-tab="exterior">室外空间</button>
+    <button class="tab-btn" data-tab="specs">技术规格</button>
+
+    <div id="tab-overview" class="tab-content active">
+      <div class="info-section">
+        <h4>项目信息 Project Info</h4>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">总面积</div>
+            <div class="value">1000 ㎡</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">建筑面积</div>
+            <div class="value">680 ㎡</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">楼层</div>
+            <div class="value">3 层</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">房间数</div>
+            <div class="value">8 室</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h4>设计特色 Features</h4>
+        <ul class="feature-list">
+          <li>现代简约风格，大面积落地玻璃</li>
+          <li>开放式客厅设计，6米挑高</li>
+          <li>地下车库，可停2辆</li>
+          <li>无边际泳池，带按摩区</li>
+          <li>三层全景露台</li>
+          <li>中央空调 + 地暖系统</li>
+          <li>智能家居控制系统</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="tab-floors" class="tab-content">
+      <div class="info-section">
+        <h4>楼层选择 Floor Selection</h4>
+        <button class="floor-btn active" data-floor="2">🏠 三层 - 主卧套房层</button>
+        <button class="floor-btn" data-floor="1">🏠 二层 - 客房层</button>
+        <button class="floor-btn" data-floor="0">🏠 一层 - 主要生活区</button>
+        <button class="floor-btn" data-floor="-1">🚗 地下层 - 车库+娱乐</button>
+      </div>
+      <canvas id="floorplan" width="280" height="280"></canvas>
+      <div class="legend" id="roomLegend"></div>
+    </div>
+
+    <div id="tab-exterior" class="tab-content">
+      <div class="info-section">
+        <h4>室外空间 Exterior</h4>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">花园面积</div>
+            <div class="value">320 ㎡</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">泳池尺寸</div>
+            <div class="value">12×4m</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">车位</div>
+            <div class="value">2 个</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">露台</div>
+            <div class="value">3 处</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-section">
+        <h4>景观设计 Landscape</h4>
+        <ul class="feature-list">
+          <li>现代禅意花园，枯山水设计</li>
+          <li>无边际泳池，带LED灯光</li>
+          <li>户外烧烤区 + 休息平台</li>
+          <li>自动灌溉系统</li>
+          <li>景观照明 + 防蚊系统</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="tab-specs" class="tab-content">
+      <div class="info-section">
+        <h4>建筑结构 Structure</h4>
+        <ul class="feature-list">
+          <li>结构类型：钢筋混凝土框架</li>
+          <li>外墙：石材 + 玻璃幕墙</li>
+          <li>屋顶：平顶，可上人设计</li>
+          <li>抗震等级：8度设防</li>
+        </ul>
+      </div>
+      <div class="info-section">
+        <h4>室内装修 Interior</h4>
+        <ul class="feature-list">
+          <li>地面：进口大理石 + 实木地板</li>
+          <li>墙面：艺术涂料 + 木饰面</li>
+          <li>厨房：德国进口橱柜</li>
+          <li>卫浴：智能马桶 + 按摩浴缸</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view-toggle">
+  <button class="view-btn active" data-view="3d">3D 视图</button>
+  <button class="view-btn" data-view="floor">平面图</button>
+  <button class="view-btn" data-view="section">剖面图</button>
+</div>
+
+<div id="controls">
+  <button class="ctrl-btn" id="btnReset" title="重置视图">⟲</button>
+  <button class="ctrl-btn" id="btnAuto" title="自动旋转">▶</button>
+  <button class="ctrl-btn" id="btnWireframe" title="线框模式">⊞</button>
+</div>
+
+<div id="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="villa.js"></script>
+</body>
+</html>

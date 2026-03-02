@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>无人机阵列模拟控制</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a1a;color:#e0e0e0;font-family:'Segoe UI',sans-serif;overflow:hidden}
+#ui{position:absolute;top:10px;left:10px;width:250px;z-index:10}
+.panel{background:rgba(15,15,35,0.92);border:1px solid #2a2a4a;border-radius:8px;padding:12px;margin-bottom:8px;backdrop-filter:blur(10px)}
+.panel h3{font-size:13px;color:#7aa2f7;margin-bottom:8px;border-bottom:1px solid #2a2a4a;padding-bottom:4px}
+label{font-size:11px;display:block;margin:6px 0 2px;color:#888}
+input,select{font-size:12px;background:#16162a;color:#e0e0e0;border:1px solid #333;border-radius:4px;padding:5px 8px;width:100%;outline:none}
+input:focus,select:focus{border-color:#7aa2f7}
+button{font-size:12px;color:#e0e0e0;border:none;border-radius:4px;padding:6px;width:100%;cursor:pointer;margin-top:4px}
+.btn-primary{background:#2d4a7a}
+.btn-primary:hover{background:#3d5a9a}
+.btn-secondary{background:#2a2a4a}
+.btn-secondary:hover{background:#3a3a6a}
+.btn-danger{background:#4a2a2a}
+.btn-danger:hover{background:#6a3a3a}
+.shape-list{max-height:130px;overflow-y:auto;margin:6px 0}
+.shape-item{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#16162a;border-radius:4px;margin:2px 0;font-size:11px}
+.shape-item span.idx{color:#7aa2f7;margin-right:6px}
+.shape-item button{width:auto;padding:2px 8px;margin:0;font-size:10px}
+.row{display:flex;gap:4px}
+.row>*{flex:1}
+.speed-val{text-align:center;font-size:11px;color:#7aa2f7;margin-top:2px}
+#drone-info{font-size:11px;line-height:1.8}
+#drone-info .coord{color:#7aa2f7;font-family:monospace}
+.progress-bar{height:3px;background:#1a1a3a;border-radius:2px;margin-top:6px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7aa2f7,#a277f7);border-radius:2px;width:0%;transition:width 0.1s}
+input[type=range]{-webkit-appearance:none;height:4px;background:#1a1a3a;border:none;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:#7aa2f7;border-radius:50%;cursor:pointer}
+#canvas{display:block}
+</style>
+</head>
+<body>
+<div id="ui">
+  <div class="panel">
+    <h3>⬡ 无人机阵列配置</h3>
+    <label>无人机数量</label>
+    <input type="number" id="count" value="300" min="10" max="2000" step="10">
+    <label>选择形状</label>
+    <select id="shapeSel">
+      <option value="sphere">球体 Sphere</option>
+      <option value="cube">立方体 Cube</option>
+      <option value="heart">心形 Heart</option>
+      <option value="helix">双螺旋 Helix</option>
+      <option value="torus">圆环 Torus</option>
+      <option value="grid">平面网格 Grid</option>
+      <option value="cone">锥体 Cone</option>
+      <option value="star">星形 Star</option>
+      <option value="wave">波浪 Wave</option>
+      <option value="ring">圆环线 Ring</option>
+    </select>
+    <button class="btn-primary" id="addBtn">+ 添加到演化序列</button>
+    <label>演化序列</label>
+    <div class="shape-list" id="shapeList"><div style="color:#555;font-size:11px;padding:8px;text-align:center">请添加至少2个形状</div></div>
+    <button class="btn-primary" id="startBtn">▶ 开始演化</button>
+  </div>
+  <div class="panel">
+    <h3>⚙ 演化控制</h3>
+    <label>演化速度</label>
+    <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1">
+    <div class="speed-val" id="speedVal">1.0x</div>
+    <div class="row">
+      <button class="btn-secondary" id="pauseBtn">⏸ 暂停</button>
+      <button class="btn-danger" id="resetBtn">⟲ 重置</button>
+    </div>
+    <label>序列进度</label>
+    <input type="range" id="progress" min="0" max="100" step="0.1" value="0">
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    <div style="text-align:center;font-size:10px;color:#666;margin-top:4px" id="progText">0 / 0</div>
+  </div>
+  <div class="panel" id="info">
+    <h3>📍 无人机信息</h3>
+    <div id="drone-info"><span style="color:#555">点击无人机查看坐标</span></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
